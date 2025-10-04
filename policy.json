@@ -1,0 +1,46 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "AllowListingAllBuckets",
+			"Effect": "Allow",
+			"Action": "s3:ListAllMyBuckets",
+			"Resource": "*"
+		},
+		{
+			"Sid": "ListSpecificBuckets",
+			"Effect": "Allow",
+			"Action": "s3:ListBucket",
+			"Resource": [
+				"arn:aws:s3:::cloudlaunch-private-bucket",
+				"arn:aws:s3:::cloudlaunch-visible-only-bucket",
+				"arn:aws:s3:::cloudlaunch-site-bucket"
+			]
+		},
+		{
+			"Sid": "ReadSiteBucketObjects",
+			"Effect": "Allow",
+			"Action": "s3:GetObject",
+			"Resource": "arn:aws:s3:::cloudlaunch-site-bucket/*"
+		},
+		{
+			"Sid": "ReadWritePrivateBucketObjects",
+			"Effect": "Allow",
+			"Action": [
+				"s3:GetObject",
+				"s3:PutObject"
+			],
+			"Resource": "arn:aws:s3:::cloudlaunch-private-bucket/*"
+		},
+		{
+			"Sid": "DenyDeleteObjects",
+			"Effect": "Deny",
+			"Action": "s3:DeleteObject",
+			"Resource": [
+				"arn:aws:s3:::cloudlaunch-private-bucket/*",
+				"arn:aws:s3:::cloudlaunch-visible-only-bucket/*",
+				"arn:aws:s3:::cloudlaunch-site-bucket/*"
+			]
+		}
+	]
+}
